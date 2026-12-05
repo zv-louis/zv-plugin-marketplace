@@ -59,6 +59,8 @@ Claude Code のコンソールで以下のコマンドを実行して、この�
   既存の AWS プロファイルを使って AWS STS 認証情報を取得・更新するツール.
 - [exam-exp-gen](https://github.com/zv-louis/exam-exp-gen)
   試験問題(PDF・画像・テキスト)を読み込み、解説を markdown / ODT / DOCX で生成するツール.
+- [replicate-docs](https://github.com/zv-louis/replicate-docs)
+  PDF やスキャン画像の文書を、見た目そのままに ODT または DOCX として再現するツール.
 
 ## ライセンス
 

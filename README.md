@@ -59,6 +59,8 @@ Each plugin is referenced from its own GitHub repository.
   Get and update AWS STS credential using existing AWS profile.
 - [exam-exp-gen](https://github.com/zv-louis/exam-exp-gen)
   Reads exam questions (PDF, images, or text) and generates explanations as markdown, ODT, or DOCX.
+- [replicate-docs](https://github.com/zv-louis/replicate-docs)
+  Reproduces documents from PDFs or scanned images as ODT or DOCX, preserving the original layout.
 
 ## License
 
