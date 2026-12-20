@@ -4,9 +4,9 @@
 
 ## プロジェクト概要
 
-zv-marketplace は、Claude Code のプラグインを配布するためのマーケットプレイスです。マーケットプレイス名は `zv-plugins` です。
+zv-marketplace は、Claude Code と Codex のプラグインを配布するためのマーケットプレイスです。マーケットプレイス名は、どちらも `zv-plugins` です。
 
-- プラグインの実体は持たず、各プラグインの GitHub リポジトリを参照するカタログ（`marketplace.json`）だけを管理します。
+- プラグインの実体は持たず、各プラグインの GitHub リポジトリを参照するカタログだけを管理します。カタログは 2 つあります（Claude Code 用の `.claude-plugin/marketplace.json` と、Codex 用の `.agents/plugins/marketplace.json`）。
 - 本リポジトリは GitHub の `zv-louis/zv-plugin-marketplace` にあります。
 - ライセンスは MIT です。
 
@@ -24,8 +24,11 @@ zv-marketplace は、Claude Code のプラグインを配布するためのマ�
 
 ```txt
 .
+├── .agents/
+│   └── plugins/
+│       └── marketplace.json     # Codex 用のカタログ
 ├── .claude-plugin/
-│   └── marketplace.json         # マーケットプレイスのカタログ
+│   └── marketplace.json         # Claude Code 用のカタログ
 ├── .claude/
 │   └── CLAUDE.md                # AGENTS.md を読み込むだけのファイル
 ├── AGENTS.md                    # 本ファイル
@@ -35,9 +38,9 @@ zv-marketplace は、Claude Code のプラグインを配布するためのマ�
 └── zv-marketplace.code-workspace
 ```
 
-## marketplace.json の書き方
+## marketplace.json の書き方（Claude Code 用）
 
-プラグインのエントリは、次の形で書きます。
+`.claude-plugin/marketplace.json` のプラグインのエントリは、次の形で書きます。
 
 ```json
 {
@@ -59,13 +62,55 @@ zv-marketplace は、Claude Code のプラグインを配布するためのマ�
 
 1. 追加するリポジトリで、`.claude-plugin/plugin.json` がコミットされ、GitHub に push されていることを確認する。
 2. marketplace.json の `plugins` に、上の形でエントリを追加する。
-3. README.md と README_ja.md の「Plugins」「プラグイン」の一覧に、同じプラグインを追加する。
-4. `claude plugin validate .` で marketplace.json を検証する。
+3. `.agents/plugins/marketplace.json` にも、同じ `name` のエントリを追加する（次節）。
+4. README.md と README_ja.md の「Plugins」「プラグイン」の一覧に、同じプラグインを追加する。
+5. `claude plugin validate .` で `.claude-plugin/marketplace.json` を検証する。
+6. Codex でも入ることを確かめる（次節の「確認の手順」）。
+
+## .agents/plugins/marketplace.json の書き方（Codex 用）
+
+Codex は `source` に `github` を解釈できないため、Claude Code 用とは別のファイルで管理します。エントリは、次の形で書きます。
+
+```json
+{
+  "name": "madr-manager",
+  "source": {
+    "source": "url",
+    "url": "https://github.com/zv-louis/madr-manager.git"
+  },
+  "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+  "category": "Productivity"
+}
+```
+
+- **`source` は `"source": "url"` で、GitHub の `.git` URL を指定する。** プラグインがリポジトリのルートにある場合の書き方。`git-subdir` に `path: "./"` を渡す書き方は通らない。
+- **`policy` と `category` は必須。** 省略しない。
+- **`description`、`version`、`author`、`owner`、`$schema` は書かない。** Codex の docs に載っていない。バージョンは、各リポジトリの manifest から取られる。
+- **`name` は、`.claude-plugin/marketplace.json` のエントリと同じにする。** マーケットプレイスの `name` も、同じ `zv-plugins`。
+- **プラグイン側のリポジトリに `.codex-plugin/` は要らない。** Codex は `.claude-plugin/plugin.json` と `.mcp.json` をそのまま読む（実機で確認済み）。
+- **置き場所は `.agents/plugins/` だけ。** `.codex/plugins/`、`.codex-plugin/`、`.codex/` に置いても、Codex は認識しない。
+- **2 つのカタログは、プラグインの一覧を一致させる。** 追加、削除、名前の変更は、両方に反映する。
+
+### 確認の手順
+
+`~/.codex/config.toml` が書き換わるので、先にバックアップを取り、終わったら元に戻す。
+
+```bash
+cp ~/.codex/config.toml /tmp/config.toml.bak
+codex plugin marketplace add .
+codex plugin add {name}@zv-plugins
+codex mcp list                      # MCP サーバー型なら、サーバーが出る
+codex plugin remove {name}@zv-plugins
+codex plugin marketplace remove zv-plugins
+rm -rf ~/.codex/plugins/cache/zv-plugins
+diff ~/.codex/config.toml /tmp/config.toml.bak
+```
 
 ## README の方針
 
 - README.md（英語）と README_ja.md（日本語）は、同じ内容を保つ。片方を直したら、もう片方にも反映する。
-- プラグインの一覧は、marketplace.json に登録している内容と一致させる。
+- プラグインの一覧は、2 つの marketplace.json に登録している内容と一致させる。
+- Codex の使い方（`codex plugin marketplace add`、`codex plugin add`）も、両方の README に同じ内容で書く。
 
 ## IDE のプラグイン検証
 

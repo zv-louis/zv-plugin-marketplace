@@ -2,19 +2,22 @@
 
 [English](README.md) | 日本語
 
-Claude Code Plugin Marketplace
+Claude Code / Codex Plugin Marketplace
 
 ## 概要
 
-このリポジトリは Claude Code プラグインを配布するためのマーケットプレイスです.  
+このリポジトリは Claude Code と Codex のプラグインを配布するためのマーケットプレイスです.  
 各リポジトリで定義されているプラグインをインストールするための情報を配置しています.  
 
 ## レイアウト
 
 ```txt
 ./
+├── .agents/
+│   └── plugins/
+│       └── marketplace.json    # マーケットプレイスカタログ (Codex)
 ├── .claude-plugin/
-│   └── marketplace.json        # マーケットプレイスカタログ
+│   └── marketplace.json        # マーケットプレイスカタログ (Claude Code)
 ├── LICENSE
 ├── README.md
 ├── README_ja.md
@@ -23,7 +26,9 @@ Claude Code Plugin Marketplace
 
 ## 使い方
 
-### マーケットプレイスの追加
+### Claude Code
+
+#### マーケットプレイスの追加
 
 Claude Code のコンソールで以下のコマンドを実行して、このマーケットプレイスを追加します.  
 
@@ -39,12 +44,30 @@ Claude Code のコンソールで以下のコマンドを実行して、この�
 /plugin
 ```
 
-### プラグインのインストール
+#### プラグインのインストール
 
 マーケットプレイスからプラグインをインストールします.  
 
 ```bash
 /plugin install {プラグイン名}@zv-plugins
+```
+
+### Codex
+
+#### マーケットプレイスの追加
+
+ターミナルで以下のコマンドを実行して、このマーケットプレイスを追加します.  
+
+```bash
+codex plugin marketplace add zv-louis/zv-plugin-marketplace
+```
+
+#### プラグインのインストール
+
+マーケットプレイスからプラグインをインストールします.  
+
+```bash
+codex plugin add {プラグイン名}@zv-plugins
 ```
 
 ## プラグイン

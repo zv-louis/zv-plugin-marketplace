@@ -2,19 +2,22 @@
 
 English | [日本語](README_ja.md)
 
-Claude Code Plugin Marketplace
+Claude Code / Codex Plugin Marketplace
 
 ## Overview
 
-This repository is a marketplace for distributing Claude Code plugins.  
+This repository is a marketplace for distributing Claude Code and Codex plugins.  
 It contains information for installing plugins defined in each repository.  
 
 ## Layout
 
 ```txt
 ./
+├── .agents/
+│   └── plugins/
+│       └── marketplace.json    # Marketplace catalog (Codex)
 ├── .claude-plugin/
-│   └── marketplace.json        # Marketplace catalog
+│   └── marketplace.json        # Marketplace catalog (Claude Code)
 ├── LICENSE
 ├── README.md
 ├── README_ja.md
@@ -23,7 +26,9 @@ It contains information for installing plugins defined in each repository.
 
 ## Usage
 
-### Adding the Marketplace
+### Claude Code
+
+#### Adding the Marketplace
 
 Run the following command in the Claude Code console to add this marketplace.  
 
@@ -39,12 +44,30 @@ Once the marketplace is added, you can view its available plugins.
 /plugin
 ```
 
-### Installing Plugins
+#### Installing Plugins
 
 Install plugins from the marketplace.
 
 ```bash
 /plugin install {plugin-name}@zv-plugins
+```
+
+### Codex
+
+#### Adding the Marketplace
+
+Run the following command in a terminal to add this marketplace.  
+
+```bash
+codex plugin marketplace add zv-louis/zv-plugin-marketplace
+```
+
+#### Installing Plugins
+
+Install plugins from the marketplace.
+
+```bash
+codex plugin add {plugin-name}@zv-plugins
 ```
 
 ## Plugins

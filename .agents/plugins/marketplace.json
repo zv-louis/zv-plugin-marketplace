@@ -1,0 +1,68 @@
+{
+  "name": "zv-plugins",
+  "interface": {
+    "displayName": "zv-plugins"
+  },
+  "plugins": [
+    {
+      "name": "madr-manager",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/zv-louis/madr-manager.git"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "mktotp-mcp",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/zv-louis/mktotp.git"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "updsts-mcp",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/zv-louis/updsts.git"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "exam-exp-gen",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/zv-louis/exam-exp-gen.git"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "replicate-docs",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/zv-louis/replicate-docs.git"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
